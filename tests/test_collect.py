@@ -131,3 +131,22 @@ def test_empty_response_is_retried(monkeypatch):
     )
     res = api.get_open_meteo_forcast(["temperature_2m"], lon=5.6, lat=47.1, tz="UTC")
     assert res == "error:empty_data"
+
+
+def test_forecast_fails_with_too_many_missing_cells(root, monkeypatch):
+    monkeypatch.setattr(api.requests, "get", lambda url, timeout=None: 1 / 0)
+    monkeypatch.setattr(collect.time, "sleep", lambda s: None)
+    with pytest.raises(RuntimeError, match="3 of 3 cells not retrieved"):
+        collect.collect_forecast(root, "DEU", "icon_seamless", REF)
+    # 1 of 3 missing is tolerated with max_missing=0.5
+    calls = []
+    fake = fake_forecast(calls)
+
+    def get(url, timeout=None):
+        if "latitude=47.30" in url:
+            return FakeResponse({"error": True, "reason": "other"})
+        return fake(url)
+
+    monkeypatch.setattr(api.requests, "get", get)
+    ds = collect.collect_forecast(root, "DEU", "icon_seamless", REF, max_missing=0.5)
+    assert ds["temperature_2m"].sel(lat=47.3, lon=5.6).isnull().all()

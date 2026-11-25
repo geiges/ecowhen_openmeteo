@@ -88,6 +88,9 @@ MODEL_VARIABLES = {
     ],
 }
 
+# share of active cells that may be missing after API_RETRIES rounds
+MAX_MISSING = 0.05
+
 # was config.open_meteo_api_wait_times, seconds
 API_WAIT_TIMES = {
     "error:min_limit": 15,
@@ -161,21 +164,18 @@ def _add_data_at_position(ds, meteo_data_full, lat, lon, ref_time, forecast_mode
     return ds
 
 
-def collect_forecast(root, geo_id, forecast_model, ref_time, tz="UTC"):
+def collect_forecast(
+    root, geo_id, forecast_model, ref_time, tz="UTC", max_missing=MAX_MISSING
+):
     """Forecast of all active cells for `ref_time` (naive, in `tz`); was
-    Meteo_reference.create_new. Cells still missing after API_RETRIES rounds stay NaN."""
+    Meteo_reference.create_new. Cells still missing after API_RETRIES rounds stay NaN;
+    raises if that is more than `max_missing` (share) of the active cells."""
     geo_cfg, active_cells = load_geo(root, geo_id)
     ds = init_forecast_data(geo_cfg, ref_time, forecast_model)
     ds.attrs["tz"] = tz
 
     cells = list(zip(active_cells.lat, active_cells.lon))
     api_success = pd.Series({cell: False for cell in cells})
-
-    if forecast_model == "metno_nordic":
-        # model covers only the north
-        for lat, lon in cells:
-            if lat < 53.2:
-                api_success[(lat, lon)] = True
 
     for _ in range(API_RETRIES):
         for lat, lon in cells:
@@ -205,7 +205,11 @@ def collect_forecast(root, geo_id, forecast_model, ref_time, tz="UTC"):
             logger.info("All cells retrieved")
             break
     else:
-        logger.warning(f"{sum(~api_success)} cells not retrieved")
+        n_missing = sum(~api_success)
+        msg = f"{n_missing} of {len(cells)} cells not retrieved"
+        if n_missing > max_missing * len(cells):
+            raise RuntimeError(msg)
+        logger.warning(msg)
 
     return ds
 
