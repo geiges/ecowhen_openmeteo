@@ -42,13 +42,15 @@ the job fails and the next run resumes from the `.partial` file.
 ## Running on a host
 
 The old `Collector_Bot` ran once a day at a fixed hour per host (`cpt-powerhouse`,
-`ecowhenpi`: 18 h, `icon_seamless`). The replacement is a timer that calls
+`ecowhenpi`: 18 h, `icon_seamless`). The replacement is `deploy/openmeteo-collector.timer`
+(daily 18:00, another hour per host with `systemctl edit`; install: see the runbook
+`ecowhen_forecast/deploy/README.md`). It calls
 
 ```bash
 cd recast_openmeteo && OPENMETEO_MODELS=icon_seamless uv run snakemake -s workflow/Snakefile -c1 latest
 ```
 
-at that hour, followed by the rsync of the data and then the `.done` markers to the forecast host.
+The forecast host pulls the data and then the `.done` markers (`ecowhen_forecast/deploy/meteo-sync.sh`).
 
 ## Configuration
 
