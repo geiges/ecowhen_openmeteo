@@ -1,0 +1,74 @@
+import os
+
+import pandas as pd
+
+# Shared data root (same variable as recast_dwd, ecowhen_capacity and the forecast)
+ROOT = os.environ["RECAST_OUTPUT_PATH"]
+# Open-Meteo models this host collects (per-host .env / systemd Environment=)
+MODELS = os.environ.get("OPENMETEO_MODELS", "icon_seamless").split(",")
+REF = f"{ROOT}/{{geo_id}}/meteo_data/{{year}}/{{month}}/{{day}}H{{hour}}"
+
+
+wildcard_constraints:
+    geo_id=r"[A-Z]{3}",
+    year=r"\d{4}",
+    month=r"\d{2}",
+    day=r"\d{2}",
+    hour=r"\d{2}",
+    model=r"[a-z0-9_]+",
+
+
+# Forecast for the current hour (the API only serves the current forecast)
+rule latest:
+    input:
+        expand(
+            pd.Timestamp.now(tz="UTC")
+            .round("60min")
+            .strftime(f"{ROOT}/DEU/meteo_data/%Y/%m/%dH%H/openmeteo-{{model}}_grid_meteo_data.ncdf.done"),
+            model=MODELS,
+        ),
+
+
+rule collect_openmeteo:
+    input:
+        geo_config=f"{ROOT}/{{geo_id}}/geo_config.yaml",
+        active_cells=f"{ROOT}/{{geo_id}}/active_cells.csv",
+    output:
+        data=f"{REF}/openmeteo-{{model}}_grid_meteo_data.ncdf",
+        # completion marker (contract): removed when the job starts, touched on success
+        done=touch(f"{REF}/openmeteo-{{model}}_grid_meteo_data.ncdf.done"),
+    log:
+        f"{REF}/openmeteo-{{model}}.log",
+    script:
+        "scripts/collect_openmeteo.py"
+
+
+# History of one year from the historic forecast API:
+# snakemake hist --config year=2023 model=icon_d2
+rule hist:
+    input:
+        expand(
+            f"{ROOT}/DEU/{{model}}/meteo_hist/{{year}}/meteo_hist_data_{{variable}}.ncdf",
+            model=config.get("model", "icon_seamless"),
+            year=config.get("year", pd.Timestamp.now().year - 1),
+            variable=[
+                "windspeed_80m",
+                "temperature_2m",
+                "direct_normal_irradiance",
+                "diffuse_radiation",
+                "shortwave_radiation",
+                "wind_direction_80m",
+                "snow_depth",
+                "snowfall",
+            ],
+        ),
+
+
+rule collect_openmeteo_hist:
+    input:
+        geo_config=f"{ROOT}/{{geo_id}}/geo_config.yaml",
+        active_cells=f"{ROOT}/{{geo_id}}/active_cells.csv",
+    output:
+        f"{ROOT}/{{geo_id}}/{{model}}/meteo_hist/{{year}}/meteo_hist_data_{{variable}}.ncdf",
+    script:
+        "scripts/collect_openmeteo_hist.py"

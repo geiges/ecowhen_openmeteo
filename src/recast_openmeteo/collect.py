@@ -210,27 +210,24 @@ def collect_forecast(root, geo_id, forecast_model, ref_time, tz="UTC"):
     return ds
 
 
-def save_forecast(ds, folder):
-    """Write one file per meteo model (was save_multi_data); returns the paths."""
-    os.makedirs(folder, exist_ok=True)
-    encoding = {var: dict(zlib=True, complevel=3) for var in ds.data_vars}
-    paths = []
-    for meteo in ds.coords["meteo"].values:
-        if meteo == "icon_seamless":
-            path = os.path.join(folder, "meteo_data.ncdf")
-        else:
-            path = os.path.join(folder, f"{meteo}_meteo_data.ncdf")
-        ds.sel(meteo=meteo).to_netcdf(path, encoding=encoding)
-        paths.append(path)
-    return paths
+def to_contract(ds):
+    """Dataset in the meteo contract (renewable_models.validate_meteo): no `meteo` dim,
+    float values, the model in the attrs as in recast_dwd."""
+    model = ds["meteo"].item()
+    ds = ds.squeeze("meteo", drop=True).astype(float)
+    ds.attrs.update(source="Open-Meteo", model=model)
+    return ds
+
+
+def save_forecast(ds, path):
+    encoding = {var: {"zlib": True, "complevel": 3} for var in ds.data_vars}
+    ds.to_netcdf(path, encoding=encoding)
 
 
 def check_completeness(ds, n_active_cells):
     """Share of filled values per variable, as a text report."""
     n_all_data = n_active_cells * len(ds.delta)
-    share_complete = (
-        (~ds.isnull()).sum(dim=["lon", "lat", "delta"]) / n_all_data
-    ).squeeze() * 100
+    share_complete = (~ds.isnull()).sum(dim=["lon", "lat", "delta"]) / n_all_data * 100
     lines = [f"Collection Report {pd.DatetimeIndex(ds.ref_time)[0]}", "Completeness:"]
     lines += [f"{var}: {share_complete[var].item():2.2f}%" for var in ds.data_vars]
     return "\n".join(lines)
@@ -269,7 +266,8 @@ def api_above_limit(api_limit=10000):
 def get_historic_meteo_data(root, geo_id, variable, year, model, file_path):
     """One variable for one year from the historic forecast API of `model`.
 
-    Resumes from `file_path` if it exists and saves there every 250 cells."""
+    Resumes from `file_path` if it exists and saves there every 250 cells, and when
+    cells are still missing after API_RETRIES rounds (then it raises)."""
     geo_cfg, active_cells = load_geo(root, geo_id)
 
     if os.path.exists(file_path):
@@ -327,6 +325,9 @@ def get_historic_meteo_data(root, geo_id, variable, year, model, file_path):
             logger.info("All cells retrieved")
             break
     else:
-        logger.warning(f"{sum(~api_success)} cells not retrieved")
+        hist_da.to_netcdf(file_path)
+        raise RuntimeError(
+            f"{sum(~api_success)} cells not retrieved, saved {file_path}"
+        )
 
     return hist_da
