@@ -17,7 +17,7 @@ dependencies = [
 [dependency-groups]
 dev = ["pytest", "zensical>=0.1.3"]
 # private repo (ssh): `uv sync --group contract` runs the meteo contract test
-contract = ["renewable-models", "tqdm"]  # tqdm: undeclared import of renewable_models
+contract = ["renewable-models"]
 
 [build-system]
 requires = ["hatchling"]
