@@ -25,8 +25,8 @@ build-backend = "hatchling.build"
 
 [tool.uv.sources]
 snakemake-tools = { git = "https://github.com/geiges/snakemake_tools.git" }
-# local checkout until renewable_models feat/meteo-contract (validate_meteo) is pushed
-renewable-models = { path = "../renewable_models", editable = true }
+# validate_meteo is on branch feat/meteo-contract until it is merged into main
+renewable-models = { git = "ssh://git@github.com/geiges/renewable_models", branch = "feat/meteo-contract" }
 
 [tool.pytest.ini_options]
 pythonpath = ["workflow/scripts"]

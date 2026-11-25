@@ -1000,7 +1000,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 contract = [
-    { name = "renewable-models", editable = "../renewable_models" },
+    { name = "renewable-models", git = "ssh://git@github.com/geiges/renewable_models?branch=feat%2Fmeteo-contract" },
     { name = "tqdm" },
 ]
 dev = [
@@ -1025,24 +1025,13 @@ wheels = [
 [[package]]
 name = "renewable-models"
 version = "0.2.0"
-source = { editable = "../renewable_models" }
+source = { git = "ssh://git@github.com/geiges/renewable_models?branch=feat%2Fmeteo-contract#f690c19e0fc9e20c9a65ffb1d2f7ca7ef635fed6" }
 dependencies = [
     { name = "pandas" },
     { name = "pvlib" },
     { name = "pytest-asyncio" },
     { name = "xarray" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "pandas" },
-    { name = "pvlib" },
-    { name = "pytest-asyncio" },
-    { name = "xarray" },
-]
-
-[package.metadata.requires-dev]
-dev = [{ name = "spyder", specifier = ">=6.0.4" }]
 
 [[package]]
 name = "requests"

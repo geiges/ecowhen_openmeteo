@@ -29,9 +29,8 @@ API: identical datasets (see the cpf `REFACTOR_PLAN.md`, Phase 3).
 ## Dependencies
 
 - `pandas <3`, `xarray <=2025.7.1`, `snakemake 9.0`, `snakemake_tools` from GitHub.
-- `contract` group: `renewable_models` from the local checkout `../renewable_models` until its
-  branch `feat/meteo-contract` is pushed (then switch to the git source); `tqdm` because
-  `renewable_models` imports it without declaring it.
+- `contract` group: `renewable_models` from its branch `feat/meteo-contract` (ssh) until that is
+  merged into main; `tqdm` because `renewable_models` imports it without declaring it.
 
 ## Open points
 
