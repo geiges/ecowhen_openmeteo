@@ -7,6 +7,8 @@ OnFailure=ecowhen-notify@%n.service
 
 [Service]
 Type=oneshot
+# oneshot services wait forever by default; a hung run would block every later one
+TimeoutStartSec=3h
 User=and
 WorkingDirectory=/home/and/python/recast_openmeteo
 EnvironmentFile=/home/and/.config/ecowhen/env
