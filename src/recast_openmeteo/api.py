@@ -83,7 +83,8 @@ def get_open_meteo_forcast(
             logger.warning(f"variable {var} not in response")
 
     if fcst_data[forecast_model].isnull().all().all():
-        raise (Exception("Empty forcast data found:"))
+        logger.warning(f"empty forecast for {lat:1.2f}, {lon:1.2f}")
+        return "error:empty_data"
 
     return fcst_data
 

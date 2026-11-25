@@ -118,3 +118,16 @@ def test_hist_raises_and_resumes(root, tmp_path, monkeypatch):
     )
     assert requested == [47.3]
     assert da.sel(lat=47.3, lon=5.6).notnull().all()
+
+
+def test_empty_response_is_retried(monkeypatch):
+    times = ["2026-11-25T00:00", "2026-11-25T01:00"]
+    monkeypatch.setattr(
+        api.requests,
+        "get",
+        lambda url, timeout=None: FakeResponse(
+            {"hourly": {"time": times, "temperature_2m": [None, None]}}
+        ),
+    )
+    res = api.get_open_meteo_forcast(["temperature_2m"], lon=5.6, lat=47.1, tz="UTC")
+    assert res == "error:empty_data"
