@@ -130,7 +130,7 @@ def _add_data_at_position(ds, meteo_data_full, lat, lon, ref_time, forecast_mode
     meteo_data = meteo_data_full[forecast_model]
     meteo_data.columns = (meteo_data.columns - ref_time).round("60min")
 
-    mask = meteo_data.columns > BACKCAST
+    mask = meteo_data.columns >= BACKCAST
     meteo_data = meteo_data.loc[:, meteo_data.columns[mask]]
     cols = meteo_data.columns.intersection(ds.coords["delta"])
 

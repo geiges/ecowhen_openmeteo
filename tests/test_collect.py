@@ -71,8 +71,8 @@ def test_forecast_contract(root, monkeypatch):
         pd.Timedelta("-1d"),
         pd.Timedelta("6d"),
     ]
-    # the first step (-24 h) is never filled (the API data is cut at > -24 h)
-    assert ds["temperature_2m"].sel(delta="-1d").isnull().all()
+    # the first step (-24 h) is filled too
+    assert ds["temperature_2m"].sel(lat=47.2, lon=5.7, delta="-1d").notnull()
     # value at delta 0 = API time index of REF (2 days + 18 h after the first time)
     t0 = 2 * 24 + 18
     assert ds["temperature_2m"].sel(
