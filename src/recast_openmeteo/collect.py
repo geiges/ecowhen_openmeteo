@@ -39,7 +39,8 @@ HISTORIC_VARIABLES = [
     "snowfall",
 ]
 
-# was config.open_meteo_model_variabels (second definition, the one in effect)
+# was config.open_meteo_model_variabels (second definition, the one in effect).
+# Only models with wind at hub height (80/100 m) meet the meteo contract.
 MODEL_VARIABLES = {
     "icon_seamless": [
         "temperature_2m",
@@ -61,30 +62,6 @@ MODEL_VARIABLES = {
         "windspeed_100m",
         "wind_direction_100m",
         "snowfall",
-    ],
-    "ecmwf_ifs025": [
-        "temperature_2m",
-        "direct_normal_irradiance",
-        "diffuse_radiation",
-        "shortwave_radiation",
-        "windspeed_10m",
-        "wind_direction_10m",
-    ],
-    "knmi_seamless": [
-        "temperature_2m",
-        "direct_normal_irradiance",
-        "diffuse_radiation",
-        "shortwave_radiation",
-        "windspeed_10m",
-        "wind_direction_10m",
-    ],
-    "metno_nordic": [
-        "temperature_2m",
-        "direct_normal_irradiance",
-        "diffuse_radiation",
-        "shortwave_radiation",
-        "windspeed_10m",
-        "wind_direction_10m",
     ],
 }
 
