@@ -1,0 +1,13 @@
+# Open-Meteo forecast of the current hour for the models in OPENMETEO_MODELS.
+[Unit]
+Description=ecowhen: Open-Meteo collector (latest)
+After=network-online.target
+Wants=network-online.target
+OnFailure=ecowhen-notify@%n.service
+
+[Service]
+Type=oneshot
+User=and
+WorkingDirectory=/home/and/python/recast_openmeteo
+EnvironmentFile=/home/and/.config/ecowhen/env
+ExecStart=/home/and/.local/bin/uv run --no-dev snakemake -s workflow/Snakefile -c1 latest

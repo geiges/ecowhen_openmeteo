@@ -1,0 +1,13 @@
+# Collection hour per host (old config.collector_collection_hours: cpt-powerhouse and
+# ecowhenpi 18 h). Another hour: `systemctl edit openmeteo-collector.timer` with
+#   [Timer]
+#   OnCalendar=
+#   OnCalendar=*-*-* 21:00
+[Unit]
+Description=ecowhen: Open-Meteo collector daily
+
+[Timer]
+OnCalendar=*-*-* 18:00
+
+[Install]
+WantedBy=timers.target
