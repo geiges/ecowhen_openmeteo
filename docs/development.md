@@ -29,7 +29,7 @@ API: identical datasets (see the cpf `REFACTOR_PLAN.md`, Phase 3).
 ## Dependencies
 
 - `pandas <3`, `xarray <=2025.7.1`, `snakemake 9.0`, `snakemake_tools` from GitHub.
-- `contract` group: `renewable_models` tag `v0.3.0` from GitHub (ssh).
+- `contract` group: `renewable_models` tag `v0.4.0` from GitHub (ssh).
 
 ## Open points
 
