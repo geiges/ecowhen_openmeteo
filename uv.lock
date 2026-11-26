@@ -295,7 +295,7 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-contract = [{ name = "renewable-models", git = "ssh://git@github.com/geiges/renewable_models?branch=feat%2Fmeteo-contract" }]
+contract = [{ name = "renewable-models", git = "ssh://git@github.com/geiges/renewable_models?tag=v0.3.0" }]
 dev = [
     { name = "pytest" },
     { name = "zensical", specifier = ">=0.1.3" },
@@ -907,19 +907,6 @@ wheels = [
 ]
 
 [[package]]
-name = "pytest-asyncio"
-version = "1.5.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pytest" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/2c/de/80724f9b5b9eca1a654179cae6edc51aaa0a355a9834a736e2a188b91780/pytest_asyncio-1.5.0.tar.gz", hash = "sha256:92c8fa83ca419fd0d4bd6a34df6520dae435841d3733c319343249492adf37f7", size = 146227 }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/27/2d/e600d8f47597a803641704aba367c7266cd621f86561ec36da9888f160ec/pytest_asyncio-1.5.0-py3-none-any.whl", hash = "sha256:557f255ee03cc84f84a8d5f438bc9c6e0f714bf86970ae743c7ecb5a38d7e07d", size = 17215 },
-]
-
-[[package]]
 name = "python-dateutil"
 version = "4.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1020,12 +1007,13 @@ wheels = [
 
 [[package]]
 name = "renewable-models"
-version = "0.2.0"
-source = { git = "ssh://git@github.com/geiges/renewable_models?branch=feat%2Fmeteo-contract#f690c19e0fc9e20c9a65ffb1d2f7ca7ef635fed6" }
+version = "0.3.0"
+source = { git = "ssh://git@github.com/geiges/renewable_models?tag=v0.3.0#e06f39c7a229249a6f8654841635e5bda901ef5a" }
 dependencies = [
     { name = "pandas" },
     { name = "pvlib" },
-    { name = "pytest-asyncio" },
+    { name = "pyyaml" },
+    { name = "scipy" },
     { name = "xarray" },
 ]
 
