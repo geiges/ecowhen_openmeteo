@@ -47,7 +47,7 @@ The old `Collector_Bot` ran once a day at a fixed hour per host (`cpt-powerhouse
 `ecowhen_forecast/docs/deployment.md`). It calls
 
 ```bash
-cd recast_openmeteo && OPENMETEO_MODELS=icon_seamless uv run snakemake -s workflow/Snakefile -c1 latest
+cd ecowhen_openmeteo && OPENMETEO_MODELS=icon_seamless uv run snakemake -s workflow/Snakefile -c1 latest
 ```
 
 The forecast host pulls the data and then the `.done` markers (`ecowhen_forecast/deploy/meteo-sync.sh`).

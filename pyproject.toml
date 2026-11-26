@@ -1,5 +1,5 @@
 [project]
-name = "recast-openmeteo"
+name = "ecowhen-openmeteo"
 version = "0.1.0"
 description = "Open-Meteo forecasts and history on the ecowhen model grid"
 readme = "README.md"

@@ -7,7 +7,7 @@ km/h (the call does not set windspeed_unit), as in the existing meteo_hist files
 import logging
 import os
 
-from recast_openmeteo import collect
+from ecowhen_openmeteo import collect
 
 if __name__ == "__main__":
     if "snakemake" not in globals():

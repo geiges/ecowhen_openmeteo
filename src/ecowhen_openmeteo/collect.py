@@ -18,7 +18,7 @@ import pandas as pd
 import xarray as xr
 import yaml
 
-from recast_openmeteo import api
+from ecowhen_openmeteo import api
 
 logger = logging.getLogger(__name__)
 

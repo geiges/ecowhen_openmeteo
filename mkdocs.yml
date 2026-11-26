@@ -1,4 +1,4 @@
-site_name: recast_openmeteo
+site_name: ecowhen_openmeteo
 site_description: Open-Meteo forecasts and history on the ecowhen model grid
 docs_dir: docs
 

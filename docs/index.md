@@ -1,4 +1,4 @@
-# recast_openmeteo
+# ecowhen_openmeteo
 
 Downloads weather forecasts from [Open-Meteo](https://open-meteo.com) for every active cell of
 the ecowhen model grid (0.1°, Germany) and writes them in the same format as

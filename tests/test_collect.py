@@ -6,7 +6,7 @@ import pytest
 import xarray as xr
 import yaml
 
-from recast_openmeteo import api, collect
+from ecowhen_openmeteo import api, collect
 
 REF = pd.Timestamp("2026-11-25 18:00")
 CELLS = [(47.1, 5.6), (47.2, 5.7), (47.3, 5.6)]

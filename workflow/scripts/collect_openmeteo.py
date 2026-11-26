@@ -5,7 +5,7 @@ import os
 
 import pandas as pd
 
-from recast_openmeteo import collect
+from ecowhen_openmeteo import collect
 
 if __name__ == "__main__":
     if "snakemake" not in globals():
