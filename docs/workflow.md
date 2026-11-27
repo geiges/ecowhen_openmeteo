@@ -7,7 +7,7 @@
 
 | rule | output |
 |---|---|
-| `collect_openmeteo` | `meteo_data/{ref}/openmeteo-{model}_grid_meteo_data.ncdf` + `.done`, log `openmeteo-{model}.log` next to it |
+| `collect_openmeteo` | `meteo_data/{ref}/openmeteo-{model}_grid_meteo_data.ncdf` + `.done`, log `openmeteo-{model}.log` next to it (progress every 500 cells and per round, API waits; the journal only shows Snakemake) |
 | `collect_openmeteo_hist` | `{model}/meteo_hist/{year}/meteo_hist_data_{variable}.ncdf` |
 
 ## Forecast collection

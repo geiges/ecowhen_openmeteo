@@ -67,6 +67,8 @@ MODEL_VARIABLES = {
 
 # share of active cells that may be missing after API_RETRIES rounds
 MAX_MISSING = 0.05
+# log a progress line every this many retrieved cells (a run has ~5,000)
+PROGRESS_EVERY = 500
 
 # was config.open_meteo_api_wait_times, seconds
 API_WAIT_TIMES = {
@@ -154,7 +156,7 @@ def collect_forecast(
     cells = list(zip(active_cells.lat, active_cells.lon))
     api_success = pd.Series({cell: False for cell in cells})
 
-    for _ in range(API_RETRIES):
+    for round_ in range(1, API_RETRIES + 1):
         for lat, lon in cells:
             if api_success.loc[lat, lon]:
                 continue
@@ -177,7 +179,12 @@ def collect_forecast(
                 ds, meteo_data, lat, lon, ref_time, forecast_model
             )
             api_success.loc[lat, lon] = True
+            if api_success.sum() % PROGRESS_EVERY == 0:
+                logger.info(f"{api_success.sum()} of {len(cells)} cells retrieved")
 
+        logger.info(
+            f"round {round_}: {api_success.sum()} of {len(cells)} cells retrieved"
+        )
         if api_success.all():
             logger.info("All cells retrieved")
             break
@@ -301,6 +308,10 @@ def get_historic_meteo_data(root, geo_id, variable, year, model, file_path):
             if n_to_save == 250:
                 hist_da.to_netcdf(file_path)
                 n_to_save = 0
+                logger.info(
+                    f"{variable} {year}: {api_success.sum()} of {len(cells)} cells"
+                    " retrieved, saved"
+                )
 
         if api_success.all():
             logger.info("All cells retrieved")
