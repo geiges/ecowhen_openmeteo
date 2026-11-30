@@ -36,8 +36,15 @@ API: identical datasets (see the cpf `REFACTOR_PLAN.md`, Phase 3).
 From the review at the repo split (2026-11-25):
 
 - History wind speeds are km/h, forecasts m/s. Switch the history to m/s together with its
-  reader (cpf `load_hist_meteo`, Phase 4/5 of the cpf plan).
+  reader (cpf `load_hist_meteo`, moves with the calibration; cpf is archived).
 - One call per cell: a run takes long and uses half the daily free quota. The API accepts many
   coordinates per call (same quota weight), which would only shorten the run.
 - NumPy warns about a generic timedelta unit during collection.
 - Cosmetic ruff findings (C408, BLE001, SIM118, TRY002).
+
+Future goal (two meteo providers, see `ecowhen_forecast/docs/development.md`): rule
+`collect_openmeteo_locations` reads `$RECAST_OUTPUT_PATH/DEU/solar_location_data.csv`, one call
+per location (exact points, not the nearest cell), reusing `init_forecast_data` with a `loc_id`
+index; output `openmeteo-{model}_location_meteo_data.ncdf` + `.done`, target
+`latest_locations`, own timer on computepi next to `ecowhen_homesolar`; test with the fake API
+and `validate_meteo(kind="location")`.
