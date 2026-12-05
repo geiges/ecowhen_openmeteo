@@ -21,7 +21,7 @@ Moved from `clean_power_forecast` (`Collector_Bot`, `meteo.Meteo_reference.creat
 
 ```bash
 uv sync
-export RECAST_OUTPUT_PATH=/home/and/recast_output   # shared data root
+export RECAST_OUTPUT_PATH=/home/and/python/ecowhen/output_data   # shared data root
 uv run snakemake -s workflow/Snakefile -c1 latest    # forecast for the current hour
 uv run pytest
 ```
